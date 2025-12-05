@@ -365,19 +365,6 @@ La aplicación implementa un sistema de validación permisivo:
 - Caché inteligente de modelos
 - Limpieza de archivos temporales
 
-## Licencia
-
-[Especificar licencia]
-
-## Contribuciones
-
-[Especificar proceso de contribución]
-
-## Soporte
-
-Para reportar problemas o solicitar características:
-- Crear issue en el repositorio
-- Contactar a [email/contacto]
 
 ## Changelog
 
