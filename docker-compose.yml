@@ -1,0 +1,51 @@
+
+
+services:
+  rachael-od-trainer:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: rachael-od-trainer
+    ports:
+      - "7860:7860"
+    volumes:
+      # Mount data directories for persistence
+      - ./data:/app/data
+      - ./models:/app/models
+      - ./temp:/app/temp
+
+      # Mount training script for live code updates (development)
+      - ./training_app.py:/app/training_app.py
+    environment:
+      - PYTHONUNBUFFERED=1
+      - GRADIO_SERVER_NAME=0.0.0.0
+      - GRADIO_SERVER_PORT=7860
+      - TF_CPP_MIN_LOG_LEVEL=2
+      - NVIDIA_VISIBLE_DEVICES=all
+      - NVIDIA_DRIVER_CAPABILITIES=compute,utility
+    restart: unless-stopped
+    # GPU support enabled
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: 1
+              capabilities: [gpu]
+    networks:
+      - rachael-network
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:7860/"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 60s
+
+networks:
+  rachael-network:
+    driver: bridge
+
+volumes:
+  data:
+  models:
+  temp:

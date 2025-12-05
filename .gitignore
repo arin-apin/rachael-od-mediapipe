@@ -1,0 +1,9 @@
+# Carpetas a ignorar
+models/
+data/
+temp/
+__pycache__/
+
+# Archivos especificos a ignorar
+batch_inference_girado_mediapipe.py
+od-mediapipe-colab.ipynb
